@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <script>
+        var coverSupport = 'CSS' in window && typeof CSS.supports === 'function' && (CSS.supports('top: env(a)') || CSS.supports('top: constant(a)'))
+        document.write(
+            '<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0' +
+            (coverSupport ? ', viewport-fit=cover' : '') +
+            '" />')
+    </script>
+    <title></title>
+
+    <!-- ===== 修复 uni-app H5 input 无法点击的问题 ===== -->
+    <style>
+        /* 全局修复：让所有 uni-input 内部的 placeholder 层不拦截点击 */
+        uni-input .uni-input-placeholder,
+        .uni-input-placeholder {
+            pointer-events: none !important;
+        }
+        uni-input .uni-input-input,
+        .uni-input-input {
+            pointer-events: auto !important;
+            position: relative !important;
+            z-index: 10 !important;
+        }
+        uni-input,
+        .uni-input-wrapper {
+            pointer-events: auto !important;
+        }
+        /* 确保 uni-input 自定义元素正常显示为块级 */
+        uni-input {
+            display: block !important;
+            width: 100% !important;
+        }
+    </style>
+
+    <!--preload-links-->
+    <!--app-context-->
+</head>
+<body>
+    <div id="app"><!--app-html--></div>
+    <script type="module" src="/main.js"></script>
+
+    <!-- ===== JS 强制修复：监听 DOM 变化，确保 input 可点击 ===== -->
+    <script>
+        // 使用 MutationObserver 监听 DOM 变化
+        // 每当 uni-app 渲染出新的 uni-input 时，强制修复其内部结构
+        var observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                mutation.addedNodes.forEach(function(node) {
+                    if (node.nodeType === 1) {
+                        fixInputs(node);
+                    }
+                });
+            });
+        });
+
+        function fixInputs(root) {
+            // 查找所有 uni-input 元素
+            var uniInputs = root.querySelectorAll ? root.querySelectorAll('uni-input') : [];
+            if (root.tagName && root.tagName.toLowerCase() === 'uni-input') {
+                uniInputs = [root].concat(Array.from(uniInputs));
+            }
+            
+            uniInputs.forEach(function(uniInput) {
+                var placeholder = uniInput.querySelector('.uni-input-placeholder');
+                var realInput = uniInput.querySelector('.uni-input-input');
+                
+                if (placeholder) {
+                    placeholder.style.pointerEvents = 'none';
+                }
+                if (realInput) {
+                    realInput.style.pointerEvents = 'auto';
+                    realInput.style.position = 'relative';
+                    realInput.style.zIndex = '10';
+                }
+            });
+
+            // 也处理直接的原生 input（以防万一）
+            var inputs = root.querySelectorAll ? root.querySelectorAll('input') : [];
+            inputs.forEach(function(input) {
+                input.style.pointerEvents = 'auto';
+            });
+        }
+
+        // 开始观察整个 document
+        observer.observe(document.documentElement, {
+            childList: true,
+            subtree: true
+        });
+
+        // 页面加载完成后也执行一次
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                fixInputs(document);
+            }, 500);
+            setTimeout(function() {
+                fixInputs(document);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

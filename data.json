@@ -1,0 +1,56 @@
+{
+  "matches": [
+    {
+      "id": "msxb3d8m52hbf",
+      "title": "万宁市第二中学男子交流赛",
+      "date": "2027-01-18",
+      "time": "8：00",
+      "location": "万宁市文化体育广场体育馆",
+      "signupStart": "2026-12-12",
+      "signupEnd": "2027-01-08",
+      "maxPlayers": 32,
+      "players": 0,
+      "champion": "",
+      "documents": [
+        {
+          "id": "msxc3nyq1ohfx",
+          "name": "ä¸å®å¸ç¬¬äºä¸­å­¦åä¸­é¨ç·å­ç¾½æ¯çäº¤æµèµæ¹æ¡.docx",
+          "url": "/uploads/msxc3nyodyqn5.docx",
+          "size": 13505,
+          "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "category": "document",
+          "uploadTime": "2026-08-17T14:33:45.746Z"
+        }
+      ],
+      "rounds": [
+        {
+          "name": "32强赛",
+          "status": "pending",
+          "result": ""
+        },
+        {
+          "name": "16强赛",
+          "status": "pending",
+          "result": ""
+        },
+        {
+          "name": "8强赛",
+          "status": "pending",
+          "result": ""
+        },
+        {
+          "name": "半决赛",
+          "status": "pending",
+          "result": ""
+        },
+        {
+          "name": "决赛",
+          "status": "pending",
+          "result": ""
+        }
+      ],
+      "registeredPlayers": [],
+      "createdAt": "2026-08-17T14:05:32.230Z"
+    }
+  ]
+}
