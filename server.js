@@ -5,62 +5,46 @@ const path = require('path');
 // ========== 配置 ==========
 const PORT = process.env.PORT || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
-const JSONBIN_KEY = process.env.JSONBIN_KEY || '你的MasterKey';
-const JSONBIN_ID = process.env.JSONBIN_ID || '你的BinID';
 const UPLOAD_DIR = path.join(__dirname, 'uploads');
+const DATA_FILE = path.join(__dirname, 'data.json');
 
+// 确保 uploads 目录存在
 if (!fs.existsSync(UPLOAD_DIR)) {
     fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 }
 
-// ========== JSONBin 数据读写 ==========
+// 确保 data.json 存在
+if (!fs.existsSync(DATA_FILE)) {
+    fs.writeFileSync(DATA_FILE, JSON.stringify({ matches: [] }, null, 2), 'utf-8');
+    console.log('📄 已创建本地数据文件 data.json');
+}
+
+// ========== 本地 JSON 数据读写 ==========
 function loadData() {
     return new Promise((resolve) => {
-        const options = {
-            hostname: 'api.jsonbin.io',
-            path: '/v3/b/' + JSONBIN_ID + '/latest',
-            headers: { 'X-Master-Key': JSONBIN_KEY }
-        };
-        http.get(options, (res) => {
-            let body = '';
-            res.on('data', c => body += c);
-            res.on('end', () => {
-                try {
-                    const parsed = JSON.parse(body);
-                    resolve(parsed.record || { matches: [] });
-                } catch (e) {
-                    console.error('解析数据失败:', e.message);
-                    resolve({ matches: [] });
-                }
-            });
-        }).on('error', (e) => {
+        try {
+            const raw = fs.readFileSync(DATA_FILE, 'utf-8');
+            const parsed = JSON.parse(raw);
+            resolve(parsed && Array.isArray(parsed.matches) ? parsed : { matches: [] });
+        } catch (e) {
             console.error('读取数据失败:', e.message);
             resolve({ matches: [] });
-        });
+        }
     });
 }
 
 function saveData(data) {
     return new Promise((resolve, reject) => {
-        const body = JSON.stringify(data);
-        const options = {
-            hostname: 'api.jsonbin.io',
-            path: '/v3/b/' + JSONBIN_ID,
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-Master-Key': JSONBIN_KEY,
-                'Content-Length': Buffer.byteLength(body)
-            }
-        };
-        const req = http.request(options, (res) => {
-            let d = '';
-            res.on('data', c => d += c);
-            res.on('end', () => resolve());
-        });
-        req.on('error', reject);
-        req.write(body);
-        req.end();
+        try {
+            // 先写临时文件再重命名，防止写入中途崩溃导致数据损坏
+            const tmp = DATA_FILE + '.tmp';
+            fs.writeFileSync(tmp, JSON.stringify(data, null, 2), 'utf-8');
+            fs.renameSync(tmp, DATA_FILE);
+            resolve();
+        } catch (e) {
+            console.error('保存数据失败:', e.message);
+            reject(e);
+        }
     });
 }
 
@@ -140,7 +124,6 @@ function parseMultipart(req) {
                     const ext = path.extname(originalName);
                     const savedName = generateId() + ext;
                     const savedPath = path.join(UPLOAD_DIR, savedName);
-                    const headerBuf = Buffer.from(part.substring(0, headerEnd + 4), 'binary');
                     const partBuf = Buffer.from(part, 'binary');
                     const fileData = partBuf.slice(headerEnd + 4, partBuf.length - 2);
                     fs.writeFileSync(savedPath, fileData);
@@ -388,4 +371,6 @@ async function handleRequest(req, res) {
 const server = http.createServer(handleRequest);
 server.listen(PORT, '0.0.0.0', () => {
     console.log(`✅ 服务已启动，端口 ${PORT}`);
+    console.log(`📄 数据文件: ${DATA_FILE}`);
+    console.log(`🔑 管理员密码: ${ADMIN_PASSWORD}`);
 });

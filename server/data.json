@@ -1,0 +1,112 @@
+{
+  "matches": [
+    {
+      "id": 1,
+      "title": "万宁市第二中学初中部男子交流赛",
+      "date": "2026-08-20",
+      "time": "8:00",
+      "location": "万宁市文化体育广场体育馆",
+      "signup_start": "2026-08-10 08:00",
+      "signup_end": "2026-08-19 18:00",
+      "max_players": 32,
+      "champion": "",
+      "documents": [
+        {
+          "name": "比赛规则说明.pdf",
+          "icon": "📄",
+          "url": ""
+        },
+        {
+          "name": "赛程安排表.pdf",
+          "icon": "📋",
+          "url": ""
+        },
+        {
+          "name": "参赛须知.docx",
+          "icon": "📌",
+          "url": ""
+        }
+      ],
+      "rounds": [
+        {
+          "name": "32强赛",
+          "status": "pending",
+          "result": ""
+        },
+        {
+          "name": "16强赛",
+          "status": "pending",
+          "result": ""
+        },
+        {
+          "name": "8强赛",
+          "status": "pending",
+          "result": ""
+        },
+        {
+          "name": "半决赛",
+          "status": "pending",
+          "result": ""
+        },
+        {
+          "name": "决赛",
+          "status": "pending",
+          "result": ""
+        }
+      ],
+      "created_at": "2026-08-18T04:49:26.488Z"
+    }
+  ],
+  "players": [
+    {
+      "id": 1,
+      "match_id": 1,
+      "name": "张三",
+      "grade": "初二",
+      "class_name": "3班",
+      "age": "14",
+      "type": "single",
+      "team_name": "",
+      "student_card": "",
+      "created_at": "2026-08-18T04:49:26.489Z"
+    },
+    {
+      "id": 2,
+      "match_id": 1,
+      "name": "李四",
+      "grade": "初一",
+      "class_name": "1班",
+      "age": "13",
+      "type": "single",
+      "team_name": "",
+      "student_card": "",
+      "created_at": "2026-08-18T04:49:26.489Z"
+    },
+    {
+      "id": 3,
+      "match_id": 1,
+      "name": "王五",
+      "grade": "初二",
+      "class_name": "5班",
+      "age": "14",
+      "type": "single",
+      "team_name": "",
+      "student_card": "",
+      "created_at": "2026-08-18T04:49:26.489Z"
+    },
+    {
+      "id": 4,
+      "match_id": 1,
+      "name": "赵六",
+      "grade": "初三",
+      "class_name": "2班",
+      "age": "15",
+      "type": "single",
+      "team_name": "",
+      "student_card": "",
+      "created_at": "2026-08-18T04:49:26.489Z"
+    }
+  ],
+  "_nextMatchId": 2,
+  "_nextPlayerId": 5
+}
