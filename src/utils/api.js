@@ -1,4 +1,4 @@
-const BASE_URL = 'http://localhost:3000/api';
+var BASE_URL = 'https://badminton-server-production-146f.up.railway.app/api';
 
 export function getMatches() {
   return fetch(BASE_URL + '/matches').then(r => r.json());

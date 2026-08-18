@@ -5,8 +5,14 @@ const path = require('path');
 // ========== 配置 ==========
 const PORT = process.env.PORT || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
-const UPLOAD_DIR = path.join(__dirname, 'uploads');
-const DATA_FILE = path.join(__dirname, 'data.json');
+
+// 支持 Railway Volume 持久化：如果设置了 DATA_DIR 环境变量就用它，否则用当前目录
+const DATA_DIR = process.env.DATA_DIR || __dirname;
+const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
+const DATA_FILE = path.join(DATA_DIR, 'data.json');
+
+// 前端静态文件目录（H5编译产物放在这里）
+const PUBLIC_DIR = path.join(__dirname, 'public');
 
 // 确保 uploads 目录存在
 if (!fs.existsSync(UPLOAD_DIR)) {
@@ -36,7 +42,6 @@ function loadData() {
 function saveData(data) {
     return new Promise((resolve, reject) => {
         try {
-            // 先写临时文件再重命名，防止写入中途崩溃导致数据损坏
             const tmp = DATA_FILE + '.tmp';
             fs.writeFileSync(tmp, JSON.stringify(data, null, 2), 'utf-8');
             fs.renameSync(tmp, DATA_FILE);
@@ -80,7 +85,10 @@ function getMimeType(filename) {
         '.xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         '.ppt':'application/vnd.ms-powerpoint',
         '.pptx':'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-        '.txt':'text/plain','.zip':'application/zip'
+        '.txt':'text/plain','.zip':'application/zip',
+        '.html':'text/html','.css':'text/css','.js':'application/javascript',
+        '.json':'application/json','.svg':'image/svg+xml','.ico':'image/x-icon',
+        '.woff':'font/woff','.woff2':'font/woff2','.ttf':'font/ttf'
     };
     return types[ext] || 'application/octet-stream';
 }
@@ -147,6 +155,7 @@ async function handleRequest(req, res) {
     const pathname = url.pathname;
     const method = req.method;
 
+    // ===== CORS 跨域预检 =====
     if (method === 'OPTIONS') {
         res.writeHead(200, {
             'Access-Control-Allow-Origin': '*',
@@ -157,7 +166,31 @@ async function handleRequest(req, res) {
         return;
     }
 
-    // 静态文件
+    // ===== 🆕 前端静态文件服务（部署时用）=====
+    // 如果不是 /api/ 也不是 /uploads/，就尝试从 public/ 目录返回前端页面
+    if (!pathname.startsWith('/api/') && !pathname.startsWith('/uploads/')) {
+        let filePath = path.join(PUBLIC_DIR, pathname === '/' ? 'index.html' : pathname);
+        // 如果请求的文件不存在，返回 index.html（SPA 单页应用 fallback）
+        if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+            filePath = path.join(PUBLIC_DIR, 'index.html');
+        }
+        if (fs.existsSync(filePath)) {
+            const mime = getMimeType(filePath);
+            const stat = fs.statSync(filePath);
+            res.writeHead(200, {
+                'Content-Type': mime + '; charset=utf-8',
+                'Content-Length': stat.size,
+                'Cache-Control': 'no-cache'
+            });
+            fs.createReadStream(filePath).pipe(res);
+            return;
+        }
+        // public 目录里也没有 index.html，说明还没放前端文件
+        sendJSON(res, 404, { error: '前端页面未部署，请将 H5 编译产物放到 public/ 目录' });
+        return;
+    }
+
+    // ===== /uploads/ 文件下载 =====
     if (pathname.startsWith('/uploads/')) {
         const filename = path.basename(pathname);
         const filepath = path.join(UPLOAD_DIR, filename);
@@ -309,7 +342,7 @@ async function handleRequest(req, res) {
             const idx = (match.documents||[]).findIndex(d=>d.id===deleteDocRoute[2]);
             if (idx>=0) {
                 const doc = match.documents[idx];
-                const fp = path.join(__dirname, doc.url);
+                const fp = path.join(UPLOAD_DIR, path.basename(doc.url));
                 if (fs.existsSync(fp)) fs.unlinkSync(fp);
                 match.documents.splice(idx,1);
             }
@@ -372,5 +405,7 @@ const server = http.createServer(handleRequest);
 server.listen(PORT, '0.0.0.0', () => {
     console.log(`✅ 服务已启动，端口 ${PORT}`);
     console.log(`📄 数据文件: ${DATA_FILE}`);
+    console.log(`📁 上传目录: ${UPLOAD_DIR}`);
+    console.log(`🌐 前端目录: ${PUBLIC_DIR}`);
     console.log(`🔑 管理员密码: ${ADMIN_PASSWORD}`);
 });

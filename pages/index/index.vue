@@ -230,7 +230,7 @@
 							<view v-if="getPosterDocs.length>0" class="file-group">
 								<text class="file-group-title">🖼️ 宣传海报</text>
 								<view v-for="doc in getPosterDocs" :key="doc.id" class="file-item">
-									<image v-if="isImage(doc)" :src="'http://localhost:3000'+doc.url" class="file-thumb" mode="aspectFill" @click="previewImage(doc)" />
+									<image v-if="isImage(doc)" :src="'https://badminton-server-production-146f.up.railway.app'+doc.url" class="file-thumb" mode="aspectFill" @click="previewImage(doc)" />
 									<view v-else class="file-icon-box">
 										<text class="file-icon">{{ getFileIcon(doc) }}</text>
 									</view>
@@ -299,7 +299,9 @@
 <script>
 import { getMatches, getMatchDetail, updateRounds, setChampion } from '@/utils/api.js';
 
-var API = 'http://localhost:3000/api';
+var API = (typeof window !== 'undefined' && window.location.hostname === 'localhost') 
+    ? 'http://localhost:3000/api' 
+    : '/api';
 
 export default {
 	data() {
@@ -353,7 +355,17 @@ export default {
 			}).catch(function(e) { console.error('加载失败', e); });
 		},
 		goDetail(match) {
-			uni.navigateTo({ url: '/pages/detail/detail?id=' + match.id }).catch(function() {});
+		    console.log('点击赛事:', match.id, match.title);
+		    uni.navigateTo({
+		        url: '/pages/detail/detail?id=' + match.id,
+		        fail: function(err) {
+		            console.error('跳转失败:', err);
+		            uni.showToast({
+		                title: '跳转失败',
+		                icon: 'none'
+		            });
+		        }
+		    });
 		},
 		getMatchStatus(match) {
 			if (match.cancelled) return '已取消';

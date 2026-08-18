@@ -11,17 +11,7 @@
       "maxPlayers": 32,
       "players": 0,
       "champion": "",
-      "documents": [
-        {
-          "id": "msxc3nyq1ohfx",
-          "name": "ä¸å®å¸ç¬¬äºä¸­å­¦åä¸­é¨ç·å­ç¾½æ¯çäº¤æµèµæ¹æ¡.docx",
-          "url": "/uploads/msxc3nyodyqn5.docx",
-          "size": 13505,
-          "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-          "category": "document",
-          "uploadTime": "2026-08-17T14:33:45.746Z"
-        }
-      ],
+      "documents": [],
       "rounds": [
         {
           "name": "32强赛",

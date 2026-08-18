@@ -1,0 +1,246 @@
+.container.data-v-1cf27b2a { min-height: 100vh; background: #f5f5f5; padding-bottom: 80px;
+}
+
+/* 横幅 */
+.banner.data-v-1cf27b2a { background: linear-gradient(135deg,#1a5c2e,#2d8a4e); padding: 40px 20px; text-align: center;
+}
+.banner-title.data-v-1cf27b2a { display: block; font-size: 26px; color: white; font-weight: bold;
+}
+.banner-subtitle.data-v-1cf27b2a { display: block; font-size: 15px; color: rgba(255,255,255,0.8); margin-top: 8px;
+}
+
+/* 赛事卡片 */
+.section.data-v-1cf27b2a { padding: 16px;
+}
+.section-title.data-v-1cf27b2a { font-size: 18px; font-weight: bold; color: #333; display: block; margin-bottom: 12px;
+}
+.empty-tip.data-v-1cf27b2a { text-align: center; padding: 40px 0; color: #999;
+}
+.match-card.data-v-1cf27b2a { background: white; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.match-header.data-v-1cf27b2a { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+}
+.match-title.data-v-1cf27b2a { font-size: 16px; font-weight: bold; color: #1a5c2e; flex: 1;
+}
+.status-tag.data-v-1cf27b2a { font-size: 12px; padding: 2px 10px; border-radius: 12px; color: white;
+}
+.st-open.data-v-1cf27b2a { background: #27ae60;
+}
+.st-closed.data-v-1cf27b2a { background: #95a5a6;
+}
+.st-pending.data-v-1cf27b2a { background: #f39c12;
+}
+.st-cancelled.data-v-1cf27b2a { background: #e74c3c;
+}
+.match-info text.data-v-1cf27b2a { display: block; font-size: 13px; color: #666; line-height: 1.8;
+}
+.cancelled-bar.data-v-1cf27b2a { margin-top: 8px; padding: 6px 10px; background: #fdecea; border-radius: 8px;
+}
+.cancelled-bar text.data-v-1cf27b2a { font-size: 13px; color: #e74c3c;
+}
+.champion-bar.data-v-1cf27b2a { margin-top: 8px; padding: 6px 10px; background: #fff8e1; border-radius: 8px;
+}
+.champion-bar text.data-v-1cf27b2a { font-size: 14px; color: #f39c12; font-weight: bold;
+}
+.docs-hint.data-v-1cf27b2a { margin-top: 6px;
+}
+.docs-hint text.data-v-1cf27b2a { font-size: 12px; color: #3498db;
+}
+
+/* 浮动按钮 */
+.admin-float-btn.data-v-1cf27b2a { position: fixed; right: 16px; bottom: 30px; background: linear-gradient(135deg,#1a5c2e,#2d8a4e); color: white; padding: 10px 16px; border-radius: 24px; font-size: 14px; box-shadow: 0 4px 12px rgba(26,92,46,0.4); z-index: 99999;
+}
+
+/* 管理员面板 */
+.admin-panel.data-v-1cf27b2a { min-height: 100vh; background: #f0f2f5;
+}
+.admin-login.data-v-1cf27b2a { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: linear-gradient(135deg,#1a5c2e,#2d8a4e);
+}
+.admin-login-card.data-v-1cf27b2a { background: white; border-radius: 16px; padding: 40px 24px; width: 85%; max-width: 340px; text-align: center;
+}
+.admin-login-icon.data-v-1cf27b2a { font-size: 44px; display: block; margin-bottom: 10px;
+}
+.admin-login-title.data-v-1cf27b2a { font-size: 20px; font-weight: bold; color: #1a5c2e; display: block; margin-bottom: 20px;
+}
+.admin-login-input.data-v-1cf27b2a { width: 100%; height: 42px; border: 2px solid #e0e0e0; border-radius: 10px; padding: 0 12px; font-size: 15px; margin-bottom: 14px; box-sizing: border-box;
+}
+.admin-login-btn.data-v-1cf27b2a { width: 100%; height: 42px; background: linear-gradient(135deg,#1a5c2e,#2d8a4e); color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold;
+}
+.admin-login-error.data-v-1cf27b2a { color: #e74c3c; font-size: 13px; margin-top: 10px; display: block;
+}
+.admin-back-link.data-v-1cf27b2a { display: block; margin-top: 16px; color: #999; font-size: 14px;
+}
+
+/* 顶栏 */
+.admin-topbar.data-v-1cf27b2a { background: linear-gradient(135deg,#1a5c2e,#2d8a4e); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center;
+}
+.admin-topbar-title.data-v-1cf27b2a { color: white; font-size: 17px; font-weight: bold;
+}
+.admin-topbar-btns.data-v-1cf27b2a { display: flex; gap: 10px;
+}
+.admin-back-btn.data-v-1cf27b2a,.admin-logout-btn.data-v-1cf27b2a { color: rgba(255,255,255,0.85); font-size: 13px; padding: 3px 10px; border: 1px solid rgba(255,255,255,0.4); border-radius: 12px;
+}
+
+/* Tab */
+.admin-tabs.data-v-1cf27b2a { display: flex; background: white; border-bottom: 1px solid #eee;
+}
+.admin-tab.data-v-1cf27b2a { flex: 1; text-align: center; padding: 11px 0; font-size: 13px; color: #666; position: relative;
+}
+.admin-tab-active.data-v-1cf27b2a { color: #1a5c2e; font-weight: bold;
+}
+.admin-tab-active.data-v-1cf27b2a::after { content:''; position: absolute; bottom: 0; left: 15%; right: 15%; height: 3px; background: #1a5c2e; border-radius: 2px;
+}
+.admin-content.data-v-1cf27b2a { padding: 12px;
+}
+
+/* 赛事管理卡片 */
+.admin-match-card.data-v-1cf27b2a { background: white; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.admin-match-header.data-v-1cf27b2a { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
+}
+.admin-match-title.data-v-1cf27b2a { font-size: 15px; font-weight: bold; color: #1a5c2e; flex: 1;
+}
+.admin-match-meta.data-v-1cf27b2a { font-size: 12px; color: #888; display: block; line-height: 1.7;
+}
+.cancel-reason.data-v-1cf27b2a { font-size: 12px; color: #e74c3c; display: block; margin-top: 4px;
+}
+.admin-label.data-v-1cf27b2a { font-size: 13px; font-weight: bold; color: #333; display: block; margin: 10px 0 6px;
+}
+
+/* 轮次 */
+.admin-rounds.data-v-1cf27b2a { border-top: 1px solid #f0f0f0; padding-top: 8px;
+}
+.admin-round-row.data-v-1cf27b2a { display: flex; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 4px;
+}
+.admin-round-name.data-v-1cf27b2a { font-size: 12px; font-weight: bold; color: #333; width: 55px;
+}
+.admin-round-btns.data-v-1cf27b2a { display: flex; gap: 3px;
+}
+.rbtn.data-v-1cf27b2a { font-size: 10px; padding: 2px 6px; border-radius: 8px; background: #f0f0f0; color: #666;
+}
+.rbtn-on.data-v-1cf27b2a { background: #1a5c2e; color: white;
+}
+.admin-round-input.data-v-1cf27b2a { flex: 1; min-width: 80px; height: 28px; border: 1px solid #e0e0e0; border-radius: 6px; padding: 0 6px; font-size: 11px;
+}
+
+/* 冠军 */
+.admin-champion.data-v-1cf27b2a { border-top: 1px solid #f0f0f0; padding-top: 8px;
+}
+.admin-champion-row.data-v-1cf27b2a { display: flex; gap: 6px;
+}
+.admin-champion-input.data-v-1cf27b2a { flex: 1; height: 34px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 0 10px; font-size: 13px;
+}
+.admin-champion-btn.data-v-1cf27b2a { height: 34px; padding: 0 14px; background: #f39c12; color: white; border: none; border-radius: 8px; font-size: 12px; line-height: 34px;
+}
+
+/* 操作按钮 */
+.admin-actions.data-v-1cf27b2a { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; border-top: 1px solid #f0f0f0; padding-top: 10px;
+}
+.admin-action-btn.data-v-1cf27b2a { flex: 1; min-width: 70px; height: 32px; font-size: 11px; border-radius: 8px; border: none; line-height: 32px; padding: 0 6px;
+}
+.btn-players.data-v-1cf27b2a { background: #e8f5e9; color: #1a5c2e; border: 1px solid #c8e6c9;
+}
+.btn-files.data-v-1cf27b2a { background: #e3f2fd; color: #1565c0; border: 1px solid #bbdefb;
+}
+.btn-cancel.data-v-1cf27b2a { background: #fff3e0; color: #e65100; border: 1px solid #ffe0b2;
+}
+.btn-restore.data-v-1cf27b2a { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9;
+}
+.btn-delete.data-v-1cf27b2a { background: #fce4ec; color: #c62828; border: 1px solid #f8bbd0;
+}
+
+/* 创建表单 */
+.admin-form.data-v-1cf27b2a { background: white; border-radius: 12px; padding: 18px 14px;
+}
+.admin-form-title.data-v-1cf27b2a { font-size: 17px; font-weight: bold; color: #1a5c2e; display: block; text-align: center; margin-bottom: 14px;
+}
+.form-item.data-v-1cf27b2a { margin-bottom: 12px;
+}
+.form-label.data-v-1cf27b2a { font-size: 12px; color: #666; display: block; margin-bottom: 3px;
+}
+.form-input.data-v-1cf27b2a { width: 100%; height: 38px; border: 1px solid #e0e0e0; border-radius: 8px; padding: 0 10px; font-size: 14px; box-sizing: border-box;
+}
+.form-row.data-v-1cf27b2a { display: flex; gap: 8px;
+}
+.form-half.data-v-1cf27b2a { flex: 1;
+}
+.admin-create-btn.data-v-1cf27b2a { width: 100%; height: 42px; background: linear-gradient(135deg,#1a5c2e,#2d8a4e); color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: bold; margin-top: 6px;
+}
+
+/* 报名管理 */
+.admin-player-filter.data-v-1cf27b2a { background: white; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+.filter-label.data-v-1cf27b2a { font-size: 13px; font-weight: bold; color: #333; white-space: nowrap;
+}
+.filter-pick.data-v-1cf27b2a { display: flex; justify-content: space-between; align-items: center; flex: 1; padding: 7px 10px; background: #f5f5f5; border-radius: 8px; font-size: 13px;
+}
+.filter-arrow.data-v-1cf27b2a { font-size: 10px; color: #999;
+}
+.player-count.data-v-1cf27b2a { display: block; text-align: center; font-size: 12px; color: #999; margin-bottom: 8px;
+}
+.player-row.data-v-1cf27b2a { background: white; border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; display: flex; align-items: center; gap: 10px;
+}
+.player-avatar.data-v-1cf27b2a { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,#1a5c2e,#2d8a4e); color: white; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: bold; flex-shrink: 0;
+}
+.player-info.data-v-1cf27b2a { flex: 1;
+}
+.player-name.data-v-1cf27b2a { font-size: 14px; font-weight: bold; color: #333; display: block;
+}
+.player-meta.data-v-1cf27b2a { font-size: 11px; color: #999; display: block; margin-top: 2px;
+}
+.player-del.data-v-1cf27b2a { font-size: 18px; padding: 4px 8px;
+}
+
+/* 文件管理 */
+.upload-section.data-v-1cf27b2a { background: white; border-radius: 12px; padding: 14px; margin-bottom: 12px;
+}
+.upload-category.data-v-1cf27b2a { margin-bottom: 10px;
+}
+.category-btns.data-v-1cf27b2a { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px;
+}
+.cat-btn.data-v-1cf27b2a { font-size: 12px; padding: 4px 10px; border-radius: 14px; background: #f0f0f0; color: #666;
+}
+.cat-on.data-v-1cf27b2a { background: #1a5c2e; color: white;
+}
+.upload-area.data-v-1cf27b2a { border: 2px dashed #c8e6c9; border-radius: 12px; padding: 30px 20px; text-align: center; background: #f9fdf9;
+}
+.upload-icon.data-v-1cf27b2a { font-size: 36px; display: block; margin-bottom: 8px;
+}
+.upload-text.data-v-1cf27b2a { font-size: 15px; color: #1a5c2e; font-weight: bold; display: block;
+}
+.upload-hint.data-v-1cf27b2a { font-size: 12px; color: #999; display: block; margin-top: 4px;
+}
+.uploading-tip.data-v-1cf27b2a { text-align: center; padding: 10px; color: #f39c12; font-size: 14px;
+}
+.files-section.data-v-1cf27b2a { background: white; border-radius: 12px; padding: 14px;
+}
+.file-group.data-v-1cf27b2a { margin-bottom: 14px;
+}
+.file-group-title.data-v-1cf27b2a { font-size: 14px; font-weight: bold; color: #333; display: block; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid #f0f0f0;
+}
+.file-item.data-v-1cf27b2a { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f8f8f8;
+}
+.file-thumb.data-v-1cf27b2a { width: 50px; height: 50px; border-radius: 8px; flex-shrink: 0;
+}
+.file-icon-box.data-v-1cf27b2a { width: 50px; height: 50px; border-radius: 8px; background: #f5f5f5; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.file-icon.data-v-1cf27b2a { font-size: 24px;
+}
+.file-detail.data-v-1cf27b2a { flex: 1;
+}
+.file-name.data-v-1cf27b2a { font-size: 13px; color: #333; display: block; word-break: break-all;
+}
+.file-size.data-v-1cf27b2a { font-size: 11px; color: #999; display: block; margin-top: 2px;
+}
+.file-actions.data-v-1cf27b2a { display: flex; gap: 8px;
+}
+.file-download.data-v-1cf27b2a,.file-delete.data-v-1cf27b2a { font-size: 18px; padding: 4px;
+}
+.photo-grid.data-v-1cf27b2a { display: flex; flex-wrap: wrap; gap: 8px;
+}
+.photo-item.data-v-1cf27b2a { position: relative; width: 100px; height: 100px;
+}
+.photo-thumb.data-v-1cf27b2a { width: 100px; height: 100px; border-radius: 8px;
+}
+.photo-del.data-v-1cf27b2a { position: absolute; top: 2px; right: 2px; background: rgba(0,0,0,0.5); color: white; width: 20px; height: 20px; border-radius: 50%; font-size: 12px; text-align: center; line-height: 20px;
+}
