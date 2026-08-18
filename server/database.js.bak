@@ -1,0 +1,203 @@
+const fs = require('fs');
+const path = require('path');
+
+const DATA_FILE = path.join(__dirname, 'data.json');
+
+// 初始化数据文件
+function initData() {
+    if (!fs.existsSync(DATA_FILE)) {
+        const initial = {
+            matches: [
+                {
+                    id: 1,
+                    title: '万宁市第二中学初中部男子交流赛',
+                    date: '2026-08-20',
+                    time: '8:00',
+                    location: '万宁市文化体育广场体育馆',
+                    signup_start: '2026-08-10 08:00',
+                    signup_end: '2026-08-19 18:00',
+                    max_players: 32,
+                    champion: '',
+                    documents: [
+                        { name: '比赛规则说明.pdf', icon: '📄', url: '' },
+                        { name: '赛程安排表.pdf', icon: '📋', url: '' },
+                        { name: '参赛须知.docx', icon: '📌', url: '' }
+                    ],
+                    rounds: [
+                        { name: '32强赛', status: 'pending', result: '' },
+                        { name: '16强赛', status: 'pending', result: '' },
+                        { name: '8强赛', status: 'pending', result: '' },
+                        { name: '半决赛', status: 'pending', result: '' },
+                        { name: '决赛', status: 'pending', result: '' }
+                    ],
+                    created_at: new Date().toISOString()
+                }
+            ],
+            players: [
+                { id: 1, match_id: 1, name: '张三', grade: '初二', class_name: '3班', age: '14', type: 'single', team_name: '', student_card: '', created_at: new Date().toISOString() },
+                { id: 2, match_id: 1, name: '李四', grade: '初一', class_name: '1班', age: '13', type: 'single', team_name: '', student_card: '', created_at: new Date().toISOString() },
+                { id: 3, match_id: 1, name: '王五', grade: '初二', class_name: '5班', age: '14', type: 'single', team_name: '', student_card: '', created_at: new Date().toISOString() },
+                { id: 4, match_id: 1, name: '赵六', grade: '初三', class_name: '2班', age: '15', type: 'single', team_name: '', student_card: '', created_at: new Date().toISOString() }
+            ],
+            _nextMatchId: 2,
+            _nextPlayerId: 5
+        };
+        fs.writeFileSync(DATA_FILE, JSON.stringify(initial, null, 2), 'utf-8');
+        console.log('📄 已创建本地数据文件 data.json（含示例数据）');
+    }
+}
+
+initData();
+
+// 读取数据
+function readData() {
+    try {
+        const raw = fs.readFileSync(DATA_FILE, 'utf-8');
+        return JSON.parse(raw);
+    } catch (e) {
+        console.error('读取数据失败:', e.message);
+        return { matches: [], players: [], _nextMatchId: 1, _nextPlayerId: 1 };
+    }
+}
+
+// 写入数据（原子写入，防损坏）
+function writeData(data) {
+    const tmp = DATA_FILE + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(data, null, 2), 'utf-8');
+    fs.renameSync(tmp, DATA_FILE);
+}
+
+// 模拟数据库 API（让 routes 文件改动最小）
+const db = {
+    // 查询多条
+    all(sql, ...params) {
+        const data = readData();
+        if (sql.includes('FROM matches') && sql.includes('ORDER BY')) {
+            return [...data.matches].sort((a, b) => b.signup_start.localeCompare(a.signup_start));
+        }
+        if (sql.includes('FROM players') && sql.includes('match_id')) {
+            const matchId = parseInt(params[0]);
+            return data.players.filter(p => p.match_id === matchId);
+        }
+        return [];
+    },
+
+    // 查询单条
+    get(sql, ...params) {
+        const data = readData();
+        if (sql.includes('COUNT(*)') && sql.includes('players')) {
+            const matchId = parseInt(params[0]);
+            return { c: data.players.filter(p => p.match_id === matchId).length };
+        }
+        if (sql.includes('COUNT(*)') && sql.includes('matches')) {
+            return { c: data.matches.length };
+        }
+        if (sql.includes('FROM matches') && sql.includes('WHERE id')) {
+            const id = parseInt(params[0]);
+            return data.matches.find(m => m.id === id) || undefined;
+        }
+        if (sql.includes('max_players')) {
+            const id = parseInt(params[0]);
+            const m = data.matches.find(x => x.id === id);
+            return m ? { max_players: m.max_players } : undefined;
+        }
+        return undefined;
+    },
+
+    // 插入 / 更新 / 删除 —— 通过 SQL 关键字判断
+    run(sql, ...params) {
+        const data = readData();
+
+        if (sql.startsWith('INSERT INTO matches')) {
+            const [title, date, time, location, signupStart, signupEnd, maxPlayers, documents, rounds] = params;
+            const newMatch = {
+                id: data._nextMatchId++,
+                title, date, time, location,
+                signup_start: signupStart,
+                signup_end: signupEnd,
+                max_players: maxPlayers,
+                champion: '',
+                documents: typeof documents === 'string' ? JSON.parse(documents) : (documents || []),
+                rounds: typeof rounds === 'string' ? JSON.parse(rounds) : (rounds || []),
+                created_at: new Date().toISOString()
+            };
+            data.matches.push(newMatch);
+            writeData(data);
+            return { lastInsertRowid: newMatch.id };
+        }
+
+        if (sql.startsWith('INSERT INTO players')) {
+            // 单打: (match_id, name, grade, class_name, age, 'single', student_card)
+            // 团体: (match_id, name, grade, class_name, age, 'team', team_name, student_card)
+            let player;
+            if (params.length === 7) {
+                const [match_id, name, grade, class_name, age, type, student_card] = params;
+                player = { id: data._nextPlayerId++, match_id: parseInt(match_id), name, grade, class_name, age, type, team_name: '', student_card: student_card || '', created_at: new Date().toISOString() };
+            } else {
+                const [match_id, name, grade, class_name, age, type, team_name, student_card] = params;
+                player = { id: data._nextPlayerId++, match_id: parseInt(match_id), name, grade, class_name, age, type, team_name: team_name || '', student_card: student_card || '', created_at: new Date().toISOString() };
+            }
+            data.players.push(player);
+            writeData(data);
+            return { lastInsertRowid: player.id };
+        }
+
+        if (sql.startsWith('UPDATE matches SET rounds')) {
+            const [rounds, id] = params;
+            const m = data.matches.find(x => x.id === parseInt(id));
+            if (m) {
+                m.rounds = typeof rounds === 'string' ? JSON.parse(rounds) : rounds;
+                writeData(data);
+            }
+            return {};
+        }
+
+        if (sql.startsWith('UPDATE matches SET champion')) {
+            const [champion, id] = params;
+            const m = data.matches.find(x => x.id === parseInt(id));
+            if (m) {
+                m.champion = champion;
+                writeData(data);
+            }
+            return {};
+        }
+
+        if (sql.startsWith('DELETE FROM players')) {
+            const id = parseInt(params[0]);
+            data.players = data.players.filter(p => p.id !== id);
+            writeData(data);
+            return {};
+        }
+
+        return {};
+    },
+
+    // 事务（JSON 不需要，直接执行）
+    transaction(fn) {
+        return function (...args) {
+            return fn(...args);
+        };
+    },
+
+    prepare() {
+        // 返回一个链式调用对象，模拟 better-sqlite3 的 prepare().run()/.get()/.all()
+        const self = this;
+        let pendingSql = '';
+        return {
+            _setSql(sql) { pendingSql = sql; return this; },
+            run(...params) { return self.run(pendingSql, ...params); },
+            get(...params) { return self.get(pendingSql, ...params); },
+            all(...params) { return self.all(pendingSql, ...params); }
+        };
+    }
+};
+
+// 关键：重写 prepare，让它记住 SQL
+const originalPrepare = db.prepare.bind(db);
+db.prepare = function (sql) {
+    const obj = originalPrepare();
+    obj._setSql(sql);
+    return obj;
+};
+
+module.exports = db;
