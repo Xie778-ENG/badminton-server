@@ -1,8 +1,10 @@
 {
   "name": "badminton-server",
   "version": "1.0.0",
+  "description": "羽毛球交流赛后端服务",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
-  }
+  },
+  "dependencies": {}
 }
